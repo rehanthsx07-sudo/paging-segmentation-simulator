@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paging &amp; Segmentation Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Paging &amp; Segmentation Simulator</h1>
+<p class="sub">See how an operating system turns a logical address into a physical one. Change the numbers and watch the tables and memory update.</p>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tp" aria-selected="true">Paging</button>
+  <button role="tab" id="ts" aria-selected="false">Segmentation</button>
+</div>
+
+<!-- PAGING -->
+<section id="paging" class="grid">
+  <div>
+    <div class="panel">
+      <h2>Setup</h2>
+      <div class="row">
+        <label>Physical memory (KB)<input id="mem" type="number" min="1" value="64"></label>
+        <label>Page / frame size (KB)<input id="ps" type="number" min="1" value="4"></label>
+      </div>
+      <label>Process size (KB)<input id="pr" type="number" min="1" value="22"></label>
+      <div id="perr" class="warn" hidden></div>
+      <button class="btn ghost" id="shuf">Reshuffle frames</button>
+    </div>
+    <div class="panel">
+      <h2>Translate an address</h2>
+      <label>Logical address (bytes)<input id="la" type="number" min="0" value="9000"></label>
+      <div id="pres" class="res"></div>
+    </div>
+    <div class="panel">
+      <h2>Page table</h2>
+      <table><thead><tr><th>Page</th><th>Frame</th></tr></thead><tbody id="ptb"></tbody></table>
+      <div class="stats" id="pstats"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Physical memory (frames)</h2>
+    <div class="frames" id="frames"></div>
+    <p class="note">Green frames hold this process. Hatched frames belong to other processes. Pages land in scattered frames, which is why paging needs no contiguous space.</p>
+  </div>
+</section>
+
+<!-- SEGMENTATION -->
+<section id="segmentation" class="grid" hidden>
+  <div>
+    <div class="panel">
+      <h2>Segment table</h2>
+      <label>Physical memory (bytes)<input id="sm" type="number" min="1" value="8192"></label>
+      <table><thead><tr><th></th><th>Segment</th><th>Base</th><th>Limit</th><th></th></tr></thead><tbody id="stb"></tbody></table>
+      <div id="sov" class="warn" hidden></div>
+      <p style="margin:10px 0 0"><button class="btn ghost" id="addseg">Add segment</button></p>
+    </div>
+    <div class="panel">
+      <h2>Translate an address</h2>
+      <div class="row">
+        <label>Segment<select id="ssel"></select></label>
+        <label>Offset (bytes)<input id="soff" type="number" min="0" value="300"></label>
+      </div>
+      <div id="sres" class="res"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Physical memory map</h2>
+    <div class="bar" id="sbar"></div>
+    <div class="ticks"><span>0</span><span id="smid"></span><span id="smax"></span></div>
+    <div class="stats" id="sstats"></div>
+    <p class="note">Each segment is one contiguous block sized to the program part it holds. The yellow marker shows where the last address landed. Striped blocks overlap another segment.</p>
+  </div>
+</section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
